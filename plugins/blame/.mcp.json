@@ -2,7 +2,7 @@
   "mcpServers": {
     "blame": {
       "command": "npx",
-      "args": ["-y", "--allow-git=all", "github:ACHultman/Blame#4ed5b656831e"]
+      "args": ["-y", "--allow-git=all", "github:ACHultman/Blame#f826f4c61d3f"]
     }
   }
 }

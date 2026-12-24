@@ -2,7 +2,7 @@
   "mcpServers": {
     "pedant": {
       "command": "npx",
-      "args": ["-y", "--allow-git=all", "-p", "github:ACHultman/mcp-pedant#3d2b3b9fd0ad", "mcp-pedant-server"]
+      "args": ["-y", "--allow-git=all", "-p", "github:ACHultman/mcp-pedant#4bab7d63df16", "mcp-pedant-server"]
     }
   }
 }

@@ -2,7 +2,7 @@
   "mcpServers": {
     "ferry": {
       "command": "npx",
-      "args": ["-y", "--allow-git=all", "github:ACHultman/make-the-ferry#0b3b8c58e2f2"]
+      "args": ["-y", "--allow-git=all", "github:ACHultman/make-the-ferry#33e994ebdfb0"]
     }
   }
 }
