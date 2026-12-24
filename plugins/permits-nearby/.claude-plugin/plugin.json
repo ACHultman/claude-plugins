@@ -1,0 +1,12 @@
+{
+  "name": "permits-nearby",
+  "description": "Building permits issued, council rezoning votes and non-market housing near a Vancouver address, from the city's open data. Unofficial. Decisions already made, not applications under review.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/permits-nearby#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "vancouver", "open-data", "building-permits"]
+}

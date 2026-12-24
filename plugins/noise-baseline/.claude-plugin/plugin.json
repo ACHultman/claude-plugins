@@ -1,0 +1,12 @@
+{
+  "name": "noise-baseline",
+  "description": "Counts of Vancouver 3-1-1 noise requests by area, year and time of day, with the caveats attached to every answer. Complaints, not sound measurements. Read-only, no network.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/noise-baseline#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "vancouver", "open-data", "noise", "3-1-1"]
+}

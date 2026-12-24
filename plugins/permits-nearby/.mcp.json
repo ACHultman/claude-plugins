@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "permits-nearby": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/permits-nearby#23b9dddd0b99"]
+    }
+  }
+}

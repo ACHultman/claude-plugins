@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "noise-log": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/noise-log#99cb18a01d73"]
+    }
+  }
+}

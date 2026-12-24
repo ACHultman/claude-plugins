@@ -3,5 +3,10 @@
   "blame": ["who_to_blame", "parse_email_headers", "draft_abuse_report"],
   "ferry": ["list_terminals", "next_sailings", "leave_by"],
   "pedant": ["audit_server", "list_rules", "explain_rule"],
-  "too-loud": ["measure_loudness", "compare_targets", "listening_time", "noise_dose", "log_exposure", "todays_dose", "clear_dose_log"]
+  "too-loud": ["measure_loudness", "compare_targets", "listening_time", "noise_dose", "log_exposure", "todays_dose", "clear_dose_log"],
+  "use-by": ["whats_due", "list_items", "check_items", "add_item", "update_item", "remove_item"],
+  "right-of-access": ["which_law", "draft_request", "compute_deadline", "list_requests", "draft_follow_up", "save_request", "update_request"],
+  "permits-nearby": ["nearby_records", "get_record", "pending_hearings", "changes_since", "find_address", "how_to_comment"],
+  "noise-log": ["summarize_log", "list_incidents", "complaint_facts", "get_rules"],
+  "noise-baseline": ["describe_data", "count_requests", "area_profile", "findings"]
 }

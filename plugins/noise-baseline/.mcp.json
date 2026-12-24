@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "noise-baseline": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/noise-baseline#7c80a3189b00"]
+    }
+  }
+}

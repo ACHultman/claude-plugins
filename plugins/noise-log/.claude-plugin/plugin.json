@@ -1,0 +1,12 @@
+{
+  "name": "noise-log",
+  "description": "Reads a backup exported from the noise-log phone app and answers questions about it: counts, incidents, the facts for a complaint, the rules. Read-only, no network. Needs NOISE_LOG_FILE.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/noise-log#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "noise", "vancouver", "diary"]
+}

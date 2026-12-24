@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "use-by": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/use-by#bc7f57b0e2f7", "mcp"]
+    }
+  }
+}

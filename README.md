@@ -18,6 +18,11 @@ A Claude Code plugin marketplace for the MCP servers I have written. One plugin 
 | `ferry` | [make-the-ferry](https://github.com/ACHultman/make-the-ferry) | `list_terminals`, `next_sailings`, `leave_by` | none |
 | `pedant` | [mcp-pedant](https://github.com/ACHultman/mcp-pedant) | `audit_server`, `list_rules`, `explain_rule` | `/pedant:audit` |
 | `too-loud` | [too-loud](https://github.com/ACHultman/too-loud) | `measure_loudness`, `compare_targets`, `listening_time`, `noise_dose`, `log_exposure`, `todays_dose`, `clear_dose_log` | none |
+| `use-by` | [use-by](https://github.com/ACHultman/use-by) | `whats_due`, `list_items`, `check_items`, `add_item`, `update_item`, `remove_item` | `/use-by:review` |
+| `right-of-access` | [right-of-access](https://github.com/ACHultman/right-of-access) | `which_law`, `draft_request`, `compute_deadline`, `list_requests`, `draft_follow_up`, `save_request`, `update_request` | `/right-of-access:check` |
+| `permits-nearby` | [permits-nearby](https://github.com/ACHultman/permits-nearby) | `nearby_records`, `get_record`, `pending_hearings`, `changes_since`, `find_address`, `how_to_comment` | none |
+| `noise-log` | [noise-log](https://github.com/ACHultman/noise-log) | `summarize_log`, `list_incidents`, `complaint_facts`, `get_rules` | none |
+| `noise-baseline` | [noise-baseline](https://github.com/ACHultman/noise-baseline) | `describe_data`, `count_requests`, `area_profile`, `findings` | none |
 
 Each plugin is a manifest, a `.mcp.json` that starts the server with `npx` from a pinned commit, and at most one skill. The servers have their own READMEs and those are the documentation. This repository is packaging.
 
@@ -28,13 +33,13 @@ claude plugin marketplace add ACHultman/claude-plugins
 claude plugin install receipts@achultman
 ```
 
-Swap `receipts` for `blame`, `ferry`, `pedant` or `too-loud`, or run the second line five times. The same two commands work inside a session as `/plugin marketplace add ACHultman/claude-plugins` and `/plugin install receipts@achultman`.
+Swap `receipts` for any name in the first column, or run the second line ten times. The same two commands work inside a session as `/plugin marketplace add ACHultman/claude-plugins` and `/plugin install receipts@achultman`.
 
-You need `git` on your PATH and a recent Node: 22.18 or newer covers all five. Individually, `blame`, `ferry` and `pedant` run on 22, `receipts` on 22.13, and `too-loud` on 22.18. No accounts, no API keys, nothing to configure.
+You need `git` on your PATH and a recent Node: 22.18 or newer covers all ten. Individually, `receipts` needs 22.13, `too-loud` needs 22.18, and the rest run on 22. No accounts and no API keys. One plugin wants a setting: `noise-log` reads a file you name, and says so below.
 
 Two things to know before the first session:
 
-**The first launch compiles the server.** None of these is on npm, so `npx` clones the repository, installs the TypeScript toolchain and builds. With a cold npm cache that took 5 to 11 seconds per server on my machine, and Blame's README records 6 to 13. Claude Code gives an MCP server 30 seconds to start. If a server shows as failed the first time, start a new session: npm has cached the build by then and it comes up in a second or two. Or start the first session with `MCP_TIMEOUT=60000 claude`.
+**The first launch compiles the server.** None of these is on npm, so `npx` clones the repository, installs the TypeScript toolchain and builds. With a cold npm cache that took 5 to 11 seconds per server on my machine for the first five, and Blame's README records 6 to 13. The five newer ones took 14 to 27 seconds each from a cold cache, on a day this machine was busy with other builds, which is close to the limit. Claude Code gives an MCP server 30 seconds to start. If a server shows as failed the first time, start a new session: npm has cached the build by then and it comes up in a second or two. Or start the first session with `MCP_TIMEOUT=60000 claude`.
 
 **npm 12 refuses git specs unless told otherwise.** The plugins pass `--allow-git=all` for you. npm 10 and 11 accept the flag and ignore it. I mention it because if you copy the `npx` line somewhere else and drop the flag, npm 12 answers `EALLOWGIT`.
 
@@ -178,9 +183,136 @@ This is arithmetic from published exposure limits using your estimated levels, n
 medical assessment of your hearing.
 ```
 
+### use-by
+
+One local list of things that expire. Some a machine can check: a domain registration, a TLS certificate, a runtime's end of life, a deprecated npm package, a retired GitHub Action. Some only you know, like a lease or a key somebody rotates by hand. They come out as one answer, soonest first, with what happens if each one lapses. It keeps the fact that a key expires and refuses to store the key. The checks go out to the network; internal addresses are refused.
+
+`/use-by:review` runs every check again, then reads out what has expired, what is broken and what is due in the next 60 days, and lists what could not be verified. It does what the server's own `expiry-review` prompt does, under a name you can type, and takes a number of days: `/use-by:review 30`.
+
+The tools called directly over stdio, against an empty scratch store, on 2026-12-24. This is not a model session:
+
+```
+> add_item {"kind":"eol","target":"nodejs@20"}
+Tracking UNKNOWN no date nodejs 20 end of life [eol:nodejs@20]. It has no date until it is checked: call check_items.
+> add_item {"kind":"manual","target":"Office lease","expires":"2027-01-31","lead_days":60,"if_lapsed":"We move out."}
+Tracking DUE 2027-01-31 (in 37 days) Office lease [manual:office-lease].
+> check_items {}
+Checked 1 item.
+EXPIRED 2026-04-30 (expired 238 days ago) nodejs 20 end of life [eol:nodejs@20]
+  nodejs 20 (LTS) reaches end of life on 2026-04-30. Active support ends 2024-10-22. Latest is 20.20.2.
+> whats_due {"days":60}
+2 items of 2 expired, broken or expiring in the next 60 days:
+EXPIRED 2026-04-30 (expired 238 days ago) nodejs 20 end of life [eol:nodejs@20]
+  If it lapses: No more security fixes for this version.
+DUE 2027-01-31 (in 37 days) Office lease [manual:office-lease]
+  If it lapses: We move out.
+```
+
+The repository also has a CLI, a localhost dashboard and a GitHub Action. The plugin is only the MCP server. All of them read the same store.
+
+### right-of-access
+
+In Canada you can ask a company or a government office for the personal information it holds about you. This drafts the letter, counts the last day the law gives them to answer, and tracks who is late. It covers four laws: PIPEDA, the federal Privacy Act, BC PIPA and BC FIPPA. Not Alberta, not Quebec, not health-information laws, not the GDPR. It drafts and counts. It sends nothing and makes no network calls.
+
+It is legal information, not legal advice. I am an engineer and no lawyer has reviewed it. `draft_request` takes your name and address as arguments, so they pass through the model you are talking to.
+
+`/right-of-access:check` lists what is overdue and what is due in the next two weeks, and offers the follow-up letter for each overdue request. It does what the server's `check-my-requests` prompt does. It records nothing unless you ask.
+
+One tool called directly over stdio, not a model session. Three "Unclear" notes are cut:
+
+```
+> compute_deadline {"regime":"bc_pipa","kind":"access","sent_on":"2027-01-04","received_on":"2027-01-04"}
+The organization received the request on Monday, January 4, 2027. That day is not counted.
+BC PIPA allows 30 days, and in that Act a day is not a Saturday, a Sunday or a holiday. Counting starts on Tuesday, January 5, 2027.
+Holidays inside the count, which were skipped: Family Day (2027-02-15).
+The last day for a response is Tuesday, February 16, 2027.
+If there is no response by the end of the last day, you can ask OIPC BC for a review from Wednesday, February 17, 2027. The Act sets no time limit for asking when the problem is a failure to respond.
+[...]
+This is legal information, not legal advice, and I am an engineer, not a lawyer.
+```
+
+There is a [web app](https://achultman.github.io/right-of-access/) that does the same in a browser. The two do not share storage: export from one and import into the other.
+
+### permits-nearby
+
+Building permits the City of Vancouver has issued, Council's rezoning votes, and non-market housing projects near an address, from the city's open data. Unofficial. Every result links to the city's own record.
+
+What it does not have: applications still under review, comment periods, or hearing dates. The city does not publish those as open data. A permit or a vote shows up here after the decision. The one exception is a rezoning that Council has referred to a public hearing, which `pending_hearings` lists without a date, because the data has none. `how_to_comment` says where the city keeps the rest.
+
+No command. An address in a plain sentence reaches `nearby_records`.
+
+The server reads static files from the project's own site, with a three-hour cache on disk. It does not call the city's API. Called directly over stdio, not a model session:
+
+```
+> nearby_records {"address":"453 W 12th Ave","radius_m":250,"limit":3}
+4 records within 250 m of 453 W 12TH AV, showing the nearest 3.
+BP-2026-02289  343 W 11TH AVENUE (140 m): Permit issued for a new building, Oct 16, 2026
+BP-2026-02288  345 W 11TH AVENUE (140 m): Permit issued for a new building, Oct 16, 2026
+DB-2026-02290  345 W 11TH AVENUE (140 m): Permit issued to demolish or deconstruct a building, Oct 16, 2026
+Data built Dec 24, 2026, 1:22 p.m. Pacific.
+This is not a City of Vancouver service. The city's own record, linked from each result, is the source of truth. Contains information licensed under the Open Government Licence – Vancouver.
+```
+
+### noise-log
+
+[noise-log](https://achultman.github.io/noise-log/) is a phone web app for keeping a timestamped record of a noise problem. This plugin is the other half: a read-only server that reads a backup you exported from the app and answers questions about it. How many incidents after 10 p.m. in March, the facts for a letter to a strata council, what the Vancouver by-law says. It reads the one file and makes no network requests.
+
+It needs to know where the file is. Export a backup in the app (Report, then "Download a backup") and start Claude Code with the path in the environment:
+
+```sh
+NOISE_LOG_FILE=~/Downloads/noise-log-backup-2026-12-24.zip claude
+```
+
+Without it the server still starts, and every tool that reads the log answers with that instruction.
+
+Three limits, all from the app's own README. I have not yet run the app on a real phone. Levels are relative figures from an uncalibrated microphone, not sound pressure, and they cannot show that a by-law limit was exceeded. And the server sends nothing anywhere, but the assistant sees what the tools return, your notes included.
+
+No command. Called directly over stdio against the invented sample log in the app's repository, not a model session:
+
+```
+> summarize_log {}
+Period: 2026-03-02 to 2026-03-28 (27 days).
+Entries: 14, on 13 of those days. 12 were logged while the sound was happening; 2 were written afterwards from memory.
+Total logged time: 9 h 29 min. Longest entry: 1 h 35 min. Median: 37 min 30 s.
+11 of 14 entries began in the night hours of the City of Vancouver by-law (Monday to Friday: before 7 am and from 10 pm. Saturday: before 7 am and from 10 pm. Sunday and holidays: before 10 am and from 10 pm). Logged time within those hours: 7 h 39 min.
+[...]
+For 11 measured entries the phone's microphone signal averaged 11 to 40 dB above the comparison level. These are relative figures from an uncalibrated phone, not sound pressure levels.
+```
+
+### noise-baseline
+
+Counts of Vancouver 3-1-1 noise requests by local area, year, part of day and channel, from tables that ship inside the package. Read-only, no network. The pin fixes the data as well as the code, so check `data_through` in any answer.
+
+The data records complaints. Nobody measured a sound, the hour is the hour a request was filed, and nothing is finer than one of the city's 22 local areas. Every result says so. A count from 1 to 9 is withheld, and the server does not rank areas.
+
+No command. Called directly over stdio, not a model session. The closing attribution lines are cut:
+
+```
+> count_requests {"category":"noise","area":"Kitsilano","by":"daypart","year_from":2024,"year_to":2026}
+Noise on private property, Kitsilano, 2024 to 2026, by daypart. From the table area_year_daypart.
+  Night, 22:00 to 06:59: 396
+  Morning, 07:00 to 11:59: 440
+  Afternoon, 12:00 to 16:59: 352
+  Evening, 17:00 to 21:59: 324
+Total: 1,512
+2026 is not a complete year: the data stops at 2026-12-23.
+[...]
+Complaints, not sound measurements. Hours are when a request was filed. Local area is the finest geography. Data through 2026-12-23.
+```
+
+The [explorer](https://achultman.github.io/noise-baseline/) and the written report are the better place to start.
+
+## Not here: howunique
+
+[howunique](https://github.com/ACHultman/howunique) audits a dataset for re-identification risk and has an MCP mode, but it is a Rust binary, not something `npx` can build from a pin. A plugin for it would show a failed server to anyone who had not installed the binary first, and would have to guess which directory to let it read. So it is not in the marketplace. Install it as its README says, then add it yourself:
+
+```sh
+claude mcp add howunique -- howunique mcp --allow /path/to/data
+```
+
 ## Pins
 
-Each `.mcp.json` runs `npx -y --allow-git=all github:ACHultman/<repo>#<sha>` (`pedant` has two binaries, so it names the package with `-p` and then the one to run), so installing a plugin today and installing it next month start the same code. The plugins themselves carry no `version`, which makes Claude Code use this repository's commit as the version: when I move a pin and push, you get it with
+Each `.mcp.json` runs `npx -y --allow-git=all github:ACHultman/<repo>#<sha>` (`pedant` has two binaries, so it names the package with `-p` and then the one to run, and `use-by` is a CLI, so it adds the `mcp` argument), so installing a plugin today and installing it next month start the same code. The plugins themselves carry no `version`, which makes Claude Code use this repository's commit as the version: when I move a pin and push, you get it with
 
 ```sh
 claude plugin marketplace update achultman
@@ -196,7 +328,7 @@ node scripts/bump.mjs receipts   # or no argument, for all of them
 node scripts/smoke.mjs           # start each server from its pin and list its tools
 ```
 
-`bump.mjs` rewrites the SHA to the head of the server's default branch and prints a compare link. Read the diff before committing. If the tool list changed, `smoke.mjs` fails until `scripts/expected-tools.json` and the table above agree with it.
+`bump.mjs` rewrites the SHA to the head of the server's default branch and prints a compare link. Read the diff before committing. Two pins sit at a release tag that is behind the default branch on purpose: `noise-log`, whose branch has since gained a crowd-map layer that is built but switched off, and `noise-baseline`, whose branch gets a data refresh every week. Name the plugins you mean to move. If the tool list changed, `smoke.mjs` fails until `scripts/expected-tools.json` and the table above agree with it.
 
 ## How it is tested
 
@@ -206,7 +338,9 @@ CI runs on every push and once a week:
 - `scripts/validate.mjs` runs `claude plugin validate` on the marketplace and on each plugin. It accepts one warning, the missing `version`, because that is on purpose.
 - `scripts/smoke.mjs` starts each server exactly as its `.mcp.json` says, on npm 10, 11 and 12, speaks MCP to it over stdio, and compares the tools it lists with the expected ones.
 
-By hand, on Claude Code 2.1.358, with a throwaway `CLAUDE_CONFIG_DIR`: added the marketplace from GitHub, installed all five plugins, and confirmed that `claude plugin details` lists each server and skill and that `claude mcp list` reports every server connected. Then ran each plugin in a real session with `--plugin-dir`. The exchanges above are condensed from those sessions: the tool calls and tool output are verbatim apart from one shortened path, the model's prose is cut down.
+By hand, on Claude Code 2.1.358, with a throwaway `CLAUDE_CONFIG_DIR`: added the marketplace from GitHub, installed the first five plugins, and confirmed that `claude plugin details` lists each server and skill and that `claude mcp list` reports every server connected. Then ran each of those five in a real session with `--plugin-dir`. The exchanges under `receipts`, `blame`, `ferry`, `pedant` and `too-loud` are condensed from those sessions: the tool calls and tool output are verbatim apart from one shortened path, the model's prose is cut down.
+
+The five newer plugins have had less. They pass the three scripts above, and with a throwaway `CLAUDE_CONFIG_DIR` they install from the marketplace, `claude plugin details` lists each server and skill, and `claude mcp list` reports each server connected. They have not been run in a model session, so `/use-by:review` and `/right-of-access:check` are untried as commands. Their examples are the servers' own output from direct tool calls and are labelled that way.
 
 Not tested: Windows, and anything other than Claude Code. The `.mcp.json` files call `npx` directly, which is the part most likely to need attention on Windows.
 
@@ -217,7 +351,7 @@ claude plugin uninstall receipts@achultman    # one plugin
 claude plugin marketplace remove achultman    # the marketplace and everything installed from it
 ```
 
-Uninstalling does not delete what the servers stored. The receipts ledger is at `~/.local/share/receipts/ledger.db`, the ferry schedule cache at `~/.cache/make-the-ferry`, and the too-loud dose log at `~/.too-loud`. npm keeps the built servers in its own cache under `~/.npm/_npx`.
+Uninstalling does not delete what the servers stored. The receipts ledger is at `~/.local/share/receipts/ledger.db`, the ferry schedule cache at `~/.cache/make-the-ferry`, the too-loud dose log at `~/.too-loud`, the use-by list at `~/.local/share/use-by`, the right-of-access requests at `~/.local/share/right-of-access`, and the permits-nearby cache at `~/.cache/permits-nearby`. `noise-log` and `noise-baseline` store nothing. npm keeps the built servers in its own cache under `~/.npm/_npx`.
 
 ## Related
 

@@ -1,0 +1,12 @@
+{
+  "name": "use-by",
+  "description": "One local list of things that expire: domains, TLS certificates, runtime end of life, deprecated packages, retired GitHub Actions, and dates only you know. Says what is due, soonest first. Adds /use-by:review.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/use-by#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "expiry", "tls", "domains", "end-of-life"]
+}

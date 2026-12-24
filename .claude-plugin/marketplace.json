@@ -40,6 +40,41 @@
       "description": "Measures the loudness of an audio file (LUFS, true peak, BS.1770 / EBU R 128) and does hearing-exposure arithmetic (NIOSH, OSHA, WHO-ITU). Local, no network.",
       "category": "audio",
       "tags": ["mcp", "loudness", "hearing"]
+    },
+    {
+      "name": "use-by",
+      "source": "./plugins/use-by",
+      "description": "One local list of things that expire: domains, TLS certificates, runtime end of life, deprecated packages, retired GitHub Actions, and dates only you know. Says what is due, soonest first. Adds /use-by:review.",
+      "category": "productivity",
+      "tags": ["mcp", "expiry", "tls"]
+    },
+    {
+      "name": "right-of-access",
+      "source": "./plugins/right-of-access",
+      "description": "Drafts a request for your personal information under four Canadian privacy laws, counts the last day for an answer the way each law counts it, and tracks who is late. Legal information, not advice. No lawyer has reviewed it. Adds /right-of-access:check.",
+      "category": "privacy",
+      "tags": ["mcp", "privacy", "canada"]
+    },
+    {
+      "name": "permits-nearby",
+      "source": "./plugins/permits-nearby",
+      "description": "Building permits issued, council rezoning votes and non-market housing near a Vancouver address, from the city's open data. Unofficial. Decisions already made, not applications under review.",
+      "category": "civic",
+      "tags": ["mcp", "vancouver", "open-data"]
+    },
+    {
+      "name": "noise-log",
+      "source": "./plugins/noise-log",
+      "description": "Reads a backup exported from the noise-log phone app and answers questions about it: counts, incidents, the facts for a complaint, the rules. Read-only, no network. Needs NOISE_LOG_FILE.",
+      "category": "civic",
+      "tags": ["mcp", "noise", "vancouver"]
+    },
+    {
+      "name": "noise-baseline",
+      "source": "./plugins/noise-baseline",
+      "description": "Counts of Vancouver 3-1-1 noise requests by area, year and time of day, with the caveats attached to every answer. Complaints, not sound measurements. Read-only, no network.",
+      "category": "data",
+      "tags": ["mcp", "vancouver", "open-data"]
     }
   ]
 }

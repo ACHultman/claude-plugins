@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "right-of-access": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/right-of-access#565f64cf8f9c"]
+    }
+  }
+}
