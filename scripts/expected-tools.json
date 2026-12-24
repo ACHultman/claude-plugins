@@ -1,0 +1,5 @@
+{
+  "receipts": ["predict", "resolve", "list_predictions", "scorecard"],
+  "blame": ["who_to_blame", "parse_email_headers", "draft_abuse_report"],
+  "ferry": ["list_terminals", "next_sailings", "leave_by"]
+}
