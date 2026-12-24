@@ -2,6 +2,13 @@
 
 A Claude Code plugin marketplace for the MCP servers I have written. One plugin per server, so you can install the ferry one without also agreeing to have your predictions scored.
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset=".github/readme/hero-dark-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
+  <source media="(max-width: 640px)" srcset=".github/readme/hero-light-narrow.svg">
+  <img src=".github/readme/hero-light.svg" width="836" alt="A terminal. Two commands, claude plugin marketplace add ACHultman/claude-plugins and claude plugin install pedant@achultman, each answered with a tick and a line saying it succeeded. Then, in a Claude Code session, the slash command /pedant:audit node dist/index.js: the model calls the plugin's audit_server tool on the Blame server and reports grade A, 100 out of 100, with no findings.">
+</picture>
+
 | Plugin | Server | Tools | Command |
 | --- | --- | --- | --- |
 | `receipts` | [receipts-mcp](https://github.com/ACHultman/receipts-mcp) | `predict`, `resolve`, `list_predictions`, `scorecard` | `/receipts:reckoning` |
