@@ -7,6 +7,8 @@ A Claude Code plugin marketplace for the MCP servers I have written. One plugin 
 | `receipts` | [receipts-mcp](https://github.com/ACHultman/receipts-mcp) | `predict`, `resolve`, `list_predictions`, `scorecard` | `/receipts:reckoning` |
 | `blame` | [Blame](https://github.com/ACHultman/Blame) | `who_to_blame`, `parse_email_headers`, `draft_abuse_report` | `/blame:report` |
 | `ferry` | [make-the-ferry](https://github.com/ACHultman/make-the-ferry) | `list_terminals`, `next_sailings`, `leave_by` | none |
+| `pedant` | [mcp-pedant](https://github.com/ACHultman/mcp-pedant) | `audit_server`, `list_rules`, `explain_rule` | `/pedant:audit` |
+| `too-loud` | [too-loud](https://github.com/ACHultman/too-loud) | `measure_loudness`, `compare_targets`, `listening_time`, `noise_dose`, `log_exposure`, `todays_dose`, `clear_dose_log` | none |
 
 Each plugin is a manifest, a `.mcp.json` that starts the server with `npx` from a pinned commit, and at most one skill. The servers have their own READMEs and those are the documentation. This repository is packaging.
 
@@ -17,9 +19,9 @@ claude plugin marketplace add ACHultman/claude-plugins
 claude plugin install receipts@achultman
 ```
 
-Swap `receipts` for `blame` or `ferry`, or run the second line three times. The same two commands work inside a session as `/plugin marketplace add ACHultman/claude-plugins` and `/plugin install receipts@achultman`.
+Swap `receipts` for `blame`, `ferry`, `pedant` or `too-loud`, or run the second line five times. The same two commands work inside a session as `/plugin marketplace add ACHultman/claude-plugins` and `/plugin install receipts@achultman`.
 
-You need Node 22.13 or newer for `receipts`, 22 for `ferry`, 20 for `blame`, and `git` on your PATH. No accounts, no API keys, nothing to configure.
+You need `git` on your PATH and a recent Node: 22.18 or newer covers all five. Individually, `blame` runs on 20, `ferry` and `pedant` on 22, and `receipts` on 22.13. No accounts, no API keys, nothing to configure.
 
 Two things to know before the first session:
 
@@ -114,9 +116,62 @@ This comes from the published schedule only, which doesn't show delays, cancella
 holiday-specific changes.
 ```
 
+### pedant
+
+A reviewer for MCP servers. It connects to a server as a client, reads what the server declares, calls only the tools declared read-only, sends them arguments their own schema rejects to see how they refuse, and reports findings with a rule id, a reason, a fix and a spec reference. Deterministic, no model involved. Auditing a stdio server means running its command on your machine, so only point it at commands you would run yourself.
+
+`/pedant:audit` takes a command or a URL, or with no argument works out how the server in the current repository starts. It runs the audit at the default level, reports every finding without softening it, and leaves your code alone unless you ask for fixes.
+
+From a real session, auditing my own receipts server:
+
+```
+> /pedant:audit node /src/receipts-mcp/dist/index.js
+
+  audit_server {"command":"node","args":["/src/receipts-mcp/dist/index.js"],
+                "cwd":"/src/receipts-mcp"}
+
+receipts 0.1.0: grade A (97/100). 0 high, 0 medium, 1 low, 0 info.
+
+tools/inputs-unbounded (low, opinion): three parameters have no limit: predict.claim,
+predict.tags and resolve.note.
+Fix: declare maxLength on the strings and maxItems on the array, using the limits the
+handler already enforces.
+
+Called: list_predictions and scorecard. Not called: predict and resolve, because they are
+not declared read-only.
+
+No code was changed.
+```
+
+### too-loud
+
+Two things that are easy to confuse and that it keeps apart. It measures an audio file (integrated loudness in LUFS, loudness range, true peak, per BS.1770 and EBU R 128) and says what the streaming services will do with it. And it does hearing-exposure arithmetic: give it a level in dBA and a duration and it works out the NIOSH dose, the OSHA dose and the WHO-ITU weekly allowance. It will not turn a file's LUFS into sound pressure unless you tell it how your playback chain is calibrated. Local, no network. WAV, AIFF and FLAC are decoded natively; anything else needs `ffmpeg`.
+
+No command. As with `ferry`, a plain sentence reaches the right tool.
+
+From a real session:
+
+```
+> Rehearsal was an hour at about 97 dBA, then 90 minutes on the train with earbuds at
+  roughly 85. How much of my day is that, and how long can I still listen at 80?
+
+  noise_dose {"segments":[{"label":"rehearsal","level_dba":97,"minutes":60},
+              {"label":"train, earbuds","level_dba":85,"minutes":90}],"then_level_dba":80}
+
+You've already used about 219% of a day's allowance under the NIOSH recommended limit, so
+by that standard there's no time left at 80 dBA today. NIOSH allows only 30 minutes at
+97 dBA, so that hour alone was two days' worth.
+
+Under the more lenient legal workplace limit (OSHA), you're at about 42% of the day, with
+roughly 18 hours left at 80 dBA.
+
+This is arithmetic from published exposure limits using your estimated levels, not a
+medical assessment of your hearing.
+```
+
 ## Pins
 
-Each `.mcp.json` runs `npx -y --allow-git=all github:ACHultman/<repo>#<sha>`, so installing a plugin today and installing it next month start the same code. The plugins themselves carry no `version`, which makes Claude Code use this repository's commit as the version: when I move a pin and push, you get it with
+Each `.mcp.json` runs `npx -y --allow-git=all github:ACHultman/<repo>#<sha>` (`pedant` has two binaries, so it names the package with `-p` and then the one to run), so installing a plugin today and installing it next month start the same code. The plugins themselves carry no `version`, which makes Claude Code use this repository's commit as the version: when I move a pin and push, you get it with
 
 ```sh
 claude plugin marketplace update achultman
@@ -142,7 +197,7 @@ CI runs on every push and once a week:
 - `scripts/validate.mjs` runs `claude plugin validate` on the marketplace and on each plugin. It accepts one warning, the missing `version`, because that is on purpose.
 - `scripts/smoke.mjs` starts each server exactly as its `.mcp.json` says, on npm 10, 11 and 12, speaks MCP to it over stdio, and compares the tools it lists with the expected ones.
 
-By hand, on Claude Code 2.1.358, with a throwaway `CLAUDE_CONFIG_DIR`: added the marketplace, installed all three plugins, and confirmed `claude plugin details` lists each server and skill. Then ran each plugin in a real session with `--plugin-dir`. The exchanges above are condensed from those sessions: the tool calls and tool output are verbatim, the model's prose is cut down.
+By hand, on Claude Code 2.1.358, with a throwaway `CLAUDE_CONFIG_DIR`: added the marketplace from GitHub, installed all five plugins, and confirmed that `claude plugin details` lists each server and skill and that `claude mcp list` reports every server connected. Then ran each plugin in a real session with `--plugin-dir`. The exchanges above are condensed from those sessions: the tool calls and tool output are verbatim apart from one shortened path, the model's prose is cut down.
 
 Not tested: Windows, and anything other than Claude Code. The `.mcp.json` files call `npx` directly, which is the part most likely to need attention on Windows.
 
@@ -153,7 +208,7 @@ claude plugin uninstall receipts@achultman    # one plugin
 claude plugin marketplace remove achultman    # the marketplace and everything installed from it
 ```
 
-Uninstalling does not delete what the servers stored. The receipts ledger is at `~/.local/share/receipts/ledger.db` and the ferry schedule cache at `~/.cache/make-the-ferry`. npm keeps the built servers in its own cache under `~/.npm/_npx`.
+Uninstalling does not delete what the servers stored. The receipts ledger is at `~/.local/share/receipts/ledger.db`, the ferry schedule cache at `~/.cache/make-the-ferry`, and the too-loud dose log at `~/.too-loud`. npm keeps the built servers in its own cache under `~/.npm/_npx`.
 
 ## Licence
 
