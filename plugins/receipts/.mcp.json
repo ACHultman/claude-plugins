@@ -2,7 +2,7 @@
   "mcpServers": {
     "receipts": {
       "command": "npx",
-      "args": ["-y", "--allow-git=all", "github:ACHultman/receipts-mcp#af8158418e51"]
+      "args": ["-y", "--allow-git=all", "github:ACHultman/receipts-mcp#8ab0ce6c03da"]
     }
   }
 }
