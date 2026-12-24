@@ -16,7 +16,7 @@ const expected = readJson(join(root, "scripts", "expected-tools.json"));
 const only = process.argv.slice(2);
 const scratch = mkdtempSync(join(tmpdir(), "claude-plugins-smoke-"));
 // Keep the servers' own state out of the home directory of whoever runs this.
-const env = { ...process.env, RECEIPTS_DB: join(scratch, "ledger.db"), MAKE_THE_FERRY_CACHE_DIR: join(scratch, "ferry") };
+const env = { ...process.env, RECEIPTS_DB: join(scratch, "ledger.db"), MAKE_THE_FERRY_CACHE_DIR: join(scratch, "ferry"), TOO_LOUD_DATA_DIR: join(scratch, "too-loud") };
 
 function listTools(server, timeoutMs = 180_000) {
   return new Promise((resolve, reject) => {

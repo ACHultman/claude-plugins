@@ -1,0 +1,12 @@
+{
+  "name": "pedant",
+  "description": "Audits an MCP server against the spec: connects as a client, reads what it declares, probes it carefully, and reports findings with a rule, a reason and a fix. Adds /pedant:audit.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/mcp-pedant#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "linter", "audit", "code-review"]
+}

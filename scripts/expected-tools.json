@@ -1,5 +1,7 @@
 {
   "receipts": ["predict", "resolve", "list_predictions", "scorecard"],
   "blame": ["who_to_blame", "parse_email_headers", "draft_abuse_report"],
-  "ferry": ["list_terminals", "next_sailings", "leave_by"]
+  "ferry": ["list_terminals", "next_sailings", "leave_by"],
+  "pedant": ["audit_server", "list_rules", "explain_rule"],
+  "too-loud": ["measure_loudness", "compare_targets", "listening_time", "noise_dose", "log_exposure", "todays_dose", "clear_dose_log"]
 }

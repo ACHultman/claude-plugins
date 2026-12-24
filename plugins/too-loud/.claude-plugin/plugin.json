@@ -1,0 +1,12 @@
+{
+  "name": "too-loud",
+  "description": "Measures the loudness of an audio file (LUFS, true peak, BS.1770 / EBU R 128) and does hearing-exposure arithmetic (NIOSH, OSHA, WHO-ITU). Local, no network.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/too-loud#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "audio", "loudness", "lufs", "hearing"]
+}

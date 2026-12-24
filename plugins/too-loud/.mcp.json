@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "too-loud": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/too-loud#c889ec8624f3"]
+    }
+  }
+}

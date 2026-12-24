@@ -26,6 +26,20 @@
       "description": "BC ferry schedules: next sailings, and when you have to leave the house to make one. Unofficial. Schedules only.",
       "category": "travel",
       "tags": ["mcp", "bc-ferries", "gtfs"]
+    },
+    {
+      "name": "pedant",
+      "source": "./plugins/pedant",
+      "description": "Audits an MCP server against the spec: connects as a client, reads what it declares, probes it carefully, and reports findings with a rule, a reason and a fix. Adds /pedant:audit.",
+      "category": "development",
+      "tags": ["mcp", "linter", "audit"]
+    },
+    {
+      "name": "too-loud",
+      "source": "./plugins/too-loud",
+      "description": "Measures the loudness of an audio file (LUFS, true peak, BS.1770 / EBU R 128) and does hearing-exposure arithmetic (NIOSH, OSHA, WHO-ITU). Local, no network.",
+      "category": "audio",
+      "tags": ["mcp", "loudness", "hearing"]
     }
   ]
 }
