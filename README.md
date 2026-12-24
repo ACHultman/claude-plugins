@@ -130,7 +130,7 @@ This comes from the published schedule only, which doesn't show delays, cancella
 holiday-specific changes.
 ```
 
-That session was on 0.1. From 0.2.1 the server opens the same answer with a holiday-week warning for a date this close to Boxing Day, because the schedule feed does not carry holiday changes.
+That session was on an earlier version. From 0.2.1 the server opens the same answer with a holiday-week warning for a date this close to Boxing Day, because the schedule feed does not carry holiday changes.
 
 ### pedant
 
