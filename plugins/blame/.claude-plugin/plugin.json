@@ -1,0 +1,12 @@
+{
+  "name": "blame",
+  "description": "Who to report a domain, IP, email or URL to, from RDAP, and a factual abuse report to send them. Adds /blame:report.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/Blame#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "rdap", "abuse-reporting", "phishing"]
+}

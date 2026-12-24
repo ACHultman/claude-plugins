@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blame": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/Blame#606cb0270462"]
+    }
+  }
+}

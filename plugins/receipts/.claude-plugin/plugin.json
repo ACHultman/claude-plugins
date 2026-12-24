@@ -1,0 +1,12 @@
+{
+  "name": "receipts",
+  "description": "A prediction ledger. Log forecasts with a probability, resolve them later, get a calibration scorecard. Adds /receipts:reckoning.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/receipts-mcp#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "forecasting", "calibration", "brier-score"]
+}

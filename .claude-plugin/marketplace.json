@@ -1,0 +1,31 @@
+{
+  "name": "achultman",
+  "description": "Adam Hultman's MCP servers, packaged as Claude Code plugins. One plugin per server.",
+  "owner": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "plugins": [
+    {
+      "name": "receipts",
+      "source": "./plugins/receipts",
+      "description": "A prediction ledger. Log forecasts with a probability, resolve them later, get a calibration scorecard. Adds /receipts:reckoning.",
+      "category": "productivity",
+      "tags": ["mcp", "forecasting", "calibration"]
+    },
+    {
+      "name": "blame",
+      "source": "./plugins/blame",
+      "description": "Who to report a domain, IP, email or URL to, from RDAP, and a factual abuse report to send them. Adds /blame:report.",
+      "category": "security",
+      "tags": ["mcp", "rdap", "abuse-reporting"]
+    },
+    {
+      "name": "ferry",
+      "source": "./plugins/ferry",
+      "description": "BC ferry schedules: next sailings, and when you have to leave the house to make one. Unofficial. Schedules only.",
+      "category": "travel",
+      "tags": ["mcp", "bc-ferries", "gtfs"]
+    }
+  ]
+}

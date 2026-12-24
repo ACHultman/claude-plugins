@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ferry": {
+      "command": "npx",
+      "args": ["-y", "--allow-git=all", "github:ACHultman/make-the-ferry#45aca0a051f6"]
+    }
+  }
+}
