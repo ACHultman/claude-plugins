@@ -1,5 +1,7 @@
 # claude-plugins
 
+[![CI](https://github.com/ACHultman/claude-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/ACHultman/claude-plugins/actions/workflows/ci.yml)
+
 A Claude Code plugin marketplace for the MCP servers I have written. One plugin per server, so you can install the ferry one without also agreeing to have your predictions scored.
 
 <picture>
@@ -28,11 +30,11 @@ claude plugin install receipts@achultman
 
 Swap `receipts` for `blame`, `ferry`, `pedant` or `too-loud`, or run the second line five times. The same two commands work inside a session as `/plugin marketplace add ACHultman/claude-plugins` and `/plugin install receipts@achultman`.
 
-You need `git` on your PATH and a recent Node: 22.18 or newer covers all five. Individually, `blame` runs on 20, `ferry` and `pedant` on 22, and `receipts` on 22.13. No accounts, no API keys, nothing to configure.
+You need `git` on your PATH and a recent Node: 22.18 or newer covers all five. Individually, `blame`, `ferry` and `pedant` run on 22, `receipts` on 22.13, and `too-loud` on 22.18. No accounts, no API keys, nothing to configure.
 
 Two things to know before the first session:
 
-**The first launch compiles the server.** None of these is on npm, so `npx` clones the repository, installs the TypeScript toolchain and builds. With a cold npm cache that took 5 to 11 seconds per server on my machine, and Blame's README records 30 on a worse day. Claude Code gives an MCP server 30 seconds to start. If a server shows as failed the first time, start a new session: npm has cached the build by then and it comes up in a second or two. Or start the first session with `MCP_TIMEOUT=60000 claude`.
+**The first launch compiles the server.** None of these is on npm, so `npx` clones the repository, installs the TypeScript toolchain and builds. With a cold npm cache that took 5 to 11 seconds per server on my machine, and Blame's README records 6 to 13. Claude Code gives an MCP server 30 seconds to start. If a server shows as failed the first time, start a new session: npm has cached the build by then and it comes up in a second or two. Or start the first session with `MCP_TIMEOUT=60000 claude`.
 
 **npm 12 refuses git specs unless told otherwise.** The plugins pass `--allow-git=all` for you. npm 10 and 11 accept the flag and ignore it. I mention it because if you copy the `npx` line somewhere else and drop the flag, npm 12 answers `EALLOWGIT`.
 
@@ -129,7 +131,7 @@ A reviewer for MCP servers. It connects to a server as a client, reads what the 
 
 `/pedant:audit` takes a command or a URL, or with no argument works out how the server in the current repository starts. It runs the audit at the default level, reports every finding without softening it, and leaves your code alone unless you ask for fixes.
 
-From a real session, auditing my own receipts server:
+From a real session, auditing my own receipts server at 0.1.0. That finding is fixed in 0.1.1, which scores 100:
 
 ```
 > /pedant:audit node /src/receipts-mcp/dist/index.js
@@ -216,6 +218,13 @@ claude plugin marketplace remove achultman    # the marketplace and everything i
 ```
 
 Uninstalling does not delete what the servers stored. The receipts ledger is at `~/.local/share/receipts/ledger.db`, the ferry schedule cache at `~/.cache/make-the-ferry`, and the too-loud dose log at `~/.too-loud`. npm keeps the built servers in its own cache under `~/.npm/_npx`.
+
+## Related
+
+- [mcp-pedant](https://github.com/ACHultman/mcp-pedant): the reviewer. It audits an MCP server and cites the spec for each finding.
+- [mcp-stickler](https://github.com/ACHultman/mcp-stickler): the proxy. It sits between a client and a stdio server and enforces a policy.
+- [careful-mcp-server](https://github.com/ACHultman/careful-mcp-server): the starter. It writes a TypeScript MCP server that passes the review.
+- [claude-plugins](https://github.com/ACHultman/claude-plugins): the marketplace. It installs my MCP servers as Claude Code plugins.
 
 ## Licence
 
