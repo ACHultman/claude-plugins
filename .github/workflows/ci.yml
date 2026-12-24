@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Mondays. A pinned commit can vanish upstream and npm can change its mind about git specs.
+    - cron: "17 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    name: manifests and pins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Structure, and every pinned SHA exists
+        run: node scripts/check.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+      - name: claude plugin validate
+        run: node scripts/validate.mjs
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-config
+
+  servers:
+    name: servers start (npm ${{ matrix.npm }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        npm: ["10", "11", "12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --global npm@${{ matrix.npm }}
+      - name: Launch each server from its pin and list its tools
+        run: node scripts/smoke.mjs
