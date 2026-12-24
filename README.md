@@ -130,6 +130,8 @@ This comes from the published schedule only, which doesn't show delays, cancella
 holiday-specific changes.
 ```
 
+That session was on 0.1. From 0.2.1 the server opens the same answer with a holiday-week warning for a date this close to Boxing Day, because the schedule feed does not carry holiday changes.
+
 ### pedant
 
 A reviewer for MCP servers. It connects to a server as a client, reads what the server declares, calls only the tools declared read-only, sends them arguments their own schema rejects to see how they refuse, and reports findings with a rule id, a reason, a fix and a spec reference. Deterministic, no model involved. Auditing a stdio server means running its command on your machine, so only point it at commands you would run yourself.
@@ -328,7 +330,7 @@ node scripts/bump.mjs receipts   # or no argument, for all of them
 node scripts/smoke.mjs           # start each server from its pin and list its tools
 ```
 
-`bump.mjs` rewrites the SHA to the head of the server's default branch and prints a compare link. Read the diff before committing. Two pins sit at a release tag that is behind the default branch on purpose: `noise-log`, whose branch has since gained a crowd-map layer that is built but switched off, and `noise-baseline`, whose branch gets a data refresh every week. Name the plugins you mean to move. If the tool list changed, `smoke.mjs` fails until `scripts/expected-tools.json` and the table above agree with it.
+`bump.mjs` rewrites the SHA to the head of the server's default branch and prints a compare link. Read the diff before committing. The pins sit at release commits. With no argument `bump.mjs` moves every pin to its branch head, released or not, so name the plugins you mean to move. Two to be careful with: `noise-log`, whose branch has since gained a crowd-map layer that is built but switched off, and `noise-baseline`, whose branch gets a data refresh every week. If the tool list changed, `smoke.mjs` fails until `scripts/expected-tools.json` and the table above agree with it.
 
 ## How it is tested
 
