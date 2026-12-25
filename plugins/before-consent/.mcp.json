@@ -2,7 +2,7 @@
   "mcpServers": {
     "before-consent": {
       "command": "npx",
-      "args": ["-y", "--allow-git=all", "github:ACHultman/before-consent#5567df4d0d38", "mcp"]
+      "args": ["-y", "--allow-git=all", "github:ACHultman/before-consent#0f841f40ec2b", "mcp"]
     }
   }
 }

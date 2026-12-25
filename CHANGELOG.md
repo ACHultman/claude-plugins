@@ -10,7 +10,7 @@ This repository has no version numbers and no tags. The plugins carry no `versio
 - Skills: `/receipts:reckoning` and `/blame:report`.
 - `pedant` and `too-loud`, with `/pedant:audit`.
 - `use-by`, `right-of-access`, `permits-nearby`, `noise-log` and `noise-baseline`, each pinned to its server's v0.1.0. `/use-by:review` and `/right-of-access:check` mirror the servers' own prompts. `noise-log` reads a file you name in `NOISE_LOG_FILE`.
-- `before-consent`, pinned to its server's v0.1.0. It needs Playwright's Chromium and does not download it. Without one the server starts and `audit_page` answers with the command to run.
+- `before-consent`, pinned to its server's v0.1.1 (v0.1.0 had holes a second review found; see its changelog). It needs Playwright's Chromium and does not download it. Without one the server starts and `audit_page` answers with the command to run.
 - `scripts/check.mjs`, `validate.mjs`, `smoke.mjs` and `bump.mjs`, and CI that runs the first three on every push and weekly, starting each server on npm 10, 11 and 12.
 - A README section on why howunique is not here and how to add it by hand.
 
@@ -33,4 +33,4 @@ This repository has no version numbers and no tags. The plugins carry no `versio
 | `permits-nearby` | permits-nearby | `23b9dddd0b99` | v0.1.0 |
 | `noise-log` | noise-log | `99cb18a01d73` | v0.1.0 |
 | `noise-baseline` | noise-baseline | `7c80a3189b00` | v0.1.0 |
-| `before-consent` | before-consent | `5567df4d0d38` | v0.1.0 |
+| `before-consent` | before-consent | `0f841f40ec2b` | v0.1.1 |
