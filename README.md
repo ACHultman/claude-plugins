@@ -346,6 +346,8 @@ The five newer plugins have had less. They pass the three scripts above, and wit
 
 Not tested: Windows, and anything other than Claude Code. The `.mcp.json` files call `npx` directly, which is the part most likely to need attention on Windows.
 
+[CONTRIBUTING.md](CONTRIBUTING.md) says what a report or a change needs, [SECURITY.md](SECURITY.md) says how to report a vulnerability, and [CHANGELOG.md](CHANGELOG.md) says which pins moved.
+
 ## Remove
 
 ```sh
