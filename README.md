@@ -23,6 +23,7 @@ A Claude Code plugin marketplace for the MCP servers I have written. One plugin 
 | `permits-nearby` | [permits-nearby](https://github.com/ACHultman/permits-nearby) | `nearby_records`, `get_record`, `pending_hearings`, `changes_since`, `find_address`, `how_to_comment` | none |
 | `noise-log` | [noise-log](https://github.com/ACHultman/noise-log) | `summarize_log`, `list_incidents`, `complaint_facts`, `get_rules` | none |
 | `noise-baseline` | [noise-baseline](https://github.com/ACHultman/noise-baseline) | `describe_data`, `count_requests`, `area_profile`, `findings` | none |
+| `before-consent` | [before-consent](https://github.com/ACHultman/before-consent) | `audit_page`, `get_report`, `compare_phases`, `explain_tracker`, `list_reports` | none |
 
 Each plugin is a manifest, a `.mcp.json` that starts the server with `npx` from a pinned commit, and at most one skill. The servers have their own READMEs and those are the documentation. This repository is packaging.
 
@@ -33,13 +34,13 @@ claude plugin marketplace add ACHultman/claude-plugins
 claude plugin install receipts@achultman
 ```
 
-Swap `receipts` for any name in the first column, or run the second line ten times. The same two commands work inside a session as `/plugin marketplace add ACHultman/claude-plugins` and `/plugin install receipts@achultman`.
+Swap `receipts` for any name in the first column, or run the second line eleven times. The same two commands work inside a session as `/plugin marketplace add ACHultman/claude-plugins` and `/plugin install receipts@achultman`.
 
-You need `git` on your PATH and a recent Node: 22.18 or newer covers all ten. Individually, `receipts` needs 22.13, `too-loud` needs 22.18, and the rest run on 22. No accounts and no API keys. One plugin wants a setting: `noise-log` reads a file you name, and says so below.
+You need `git` on your PATH and a recent Node: 22.18 or newer covers all eleven. Individually, `receipts` needs 22.13, `too-loud` needs 22.18, and the rest run on 22. No accounts and no API keys. One plugin wants a setting: `noise-log` reads a file you name, and says so below. One wants a browser: `before-consent` needs Playwright's Chromium, which you install yourself, and says so below.
 
 Two things to know before the first session:
 
-**The first launch compiles the server.** None of these is on npm, so `npx` clones the repository, installs the TypeScript toolchain and builds. With a cold npm cache that took 5 to 11 seconds per server on my machine for the first five, and Blame's README records 6 to 13. The five newer ones took 14 to 27 seconds each from a cold cache, on a day this machine was busy with other builds, which is close to the limit. Claude Code gives an MCP server 30 seconds to start. If a server shows as failed the first time, start a new session: npm has cached the build by then and it comes up in a second or two. Or start the first session with `MCP_TIMEOUT=60000 claude`.
+**The first launch compiles the server.** None of these is on npm, so `npx` clones the repository, installs the TypeScript toolchain and builds. With a cold npm cache that took 5 to 11 seconds per server on my machine for the first five, and Blame's README records 6 to 13. The five newer ones took 14 to 27 seconds each from a cold cache, on a day this machine was busy with other builds, which is close to the limit. `before-consent` took 7 seconds, started on its own. Claude Code gives an MCP server 30 seconds to start. If a server shows as failed the first time, start a new session: npm has cached the build by then and it comes up in a second or two. Or start the first session with `MCP_TIMEOUT=60000 claude`.
 
 **npm 12 refuses git specs unless told otherwise.** The plugins pass `--allow-git=all` for you. npm 10 and 11 accept the flag and ignore it. I mention it because if you copy the `npx` line somewhere else and drop the flag, npm 12 answers `EALLOWGIT`.
 
@@ -304,6 +305,38 @@ Complaints, not sound measurements. Hours are when a request was filed. Local ar
 
 The [explorer](https://achultman.github.io/noise-baseline/) and the written report are the better place to start.
 
+### before-consent
+
+Loads one public URL in a clean headless browser and records what the page sends, stores and loads in three phases: before any interaction, after rejecting on the consent notice, and after accepting in a second clean profile. It reads the consent state back and calls a rejection verified only when that state matches the click. An audit is three page loads and takes about a minute.
+
+Read this before installing it. On real sites it mostly gets blocked. I ran it once against 16 large home pages: 8 could be audited at all, and 1 gave a verified rejection. Its adapters for six consent platforms pass on my own imitations of each platform and have not met a real deployment that loaded. The server's [field notes](https://github.com/ACHultman/before-consent/blob/main/docs/field-notes.md) have the whole count. It says what a browser did from your network, once. It never says a site broke a law.
+
+It needs a browser, and it does not download one. Install Playwright's Chromium once:
+
+```sh
+npx playwright install chromium
+```
+
+Without it the server still starts, and `explain_tracker` still answers, because that is a lookup in a bundled list. `audit_page` answers with the instruction:
+
+```
+> audit_page {"url":"https://example.com/"}
+The chromium browser is not installed. Run: npx playwright install chromium
+```
+
+The browser has to match the Playwright that npm resolved when it built the server. Today both are 1.66.1 and the command above fetched the right one. I have not tested what happens after they drift apart. If the message comes back with a browser installed, that is the first thing to suspect.
+
+The server refuses private and loopback addresses, with no flag to change that, and returns no raw cookie or query values. Hostnames and cookie names in a result were chosen by the page, and every result says they are data, not instructions. The bundled tracker list is DuckDuckGo's and is CC BY-NC-SA 4.0, not MIT.
+
+No command. Called directly over stdio, not a model session:
+
+```
+> explain_tracker {"domain":"doubleclick.net"}
+doubleclick.net matches the list entry doubleclick.net. Owner: Google Ads (Google). Categories: Ad Motivated Tracking, Advertising. DuckDuckGo's default action: block.
+```
+
+The repository also has a CLI with an HTML report, a budget check for CI and a GitHub Action. The plugin is only the MCP server. [Fourteen reports from fixture sites](https://achultman.github.io/before-consent/) are online.
+
 ## Not here: howunique
 
 [howunique](https://github.com/ACHultman/howunique) audits a dataset for re-identification risk and has an MCP mode, but it is a Rust binary, not something `npx` can build from a pin. A plugin for it would show a failed server to anyone who had not installed the binary first, and would have to guess which directory to let it read. So it is not in the marketplace. Install it as its README says, then add it yourself:
@@ -314,7 +347,7 @@ claude mcp add howunique -- howunique mcp --allow /path/to/data
 
 ## Pins
 
-Each `.mcp.json` runs `npx -y --allow-git=all github:ACHultman/<repo>#<sha>` (`pedant` has two binaries, so it names the package with `-p` and then the one to run, and `use-by` is a CLI, so it adds the `mcp` argument), so installing a plugin today and installing it next month start the same code. The plugins themselves carry no `version`, which makes Claude Code use this repository's commit as the version: when I move a pin and push, you get it with
+Each `.mcp.json` runs `npx -y --allow-git=all github:ACHultman/<repo>#<sha>` (`pedant` has two binaries, so it names the package with `-p` and then the one to run, and `use-by` and `before-consent` are CLIs, so they add the `mcp` argument), so installing a plugin today and installing it next month start the same code. The plugins themselves carry no `version`, which makes Claude Code use this repository's commit as the version: when I move a pin and push, you get it with
 
 ```sh
 claude plugin marketplace update achultman
@@ -344,6 +377,8 @@ By hand, on Claude Code 2.1.358, with a throwaway `CLAUDE_CONFIG_DIR`: added the
 
 The five newer plugins have had less. They pass the three scripts above, and with a throwaway `CLAUDE_CONFIG_DIR` they install from the marketplace, `claude plugin details` lists each server and skill, and `claude mcp list` reports each server connected. They have not been run in a model session, so `/use-by:review` and `/right-of-access:check` are untried as commands. Their examples are the servers' own output from direct tool calls and are labelled that way.
 
+`before-consent` has had this: the three scripts, and a start from its pin on npm 10, 11 and 12 with an empty npm cache, a temporary home and an empty Playwright browser directory. It started in about 7 seconds each time and downloaded no browser. On npm 11 I then installed Chromium into that directory and ran `audit_page` on `https://example.com/` through the server, which worked. That was on macOS. CI starts the server on Linux and lists its tools, and never launches a browser. With a throwaway `CLAUDE_CONFIG_DIR` it installs from a local copy of the marketplace and `claude plugin details` lists the server. It has not been run in a model session.
+
 Not tested: Windows, and anything other than Claude Code. The `.mcp.json` files call `npx` directly, which is the part most likely to need attention on Windows.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) says what a report or a change needs, [SECURITY.md](SECURITY.md) says how to report a vulnerability, and [CHANGELOG.md](CHANGELOG.md) says which pins moved.
@@ -355,7 +390,7 @@ claude plugin uninstall receipts@achultman    # one plugin
 claude plugin marketplace remove achultman    # the marketplace and everything installed from it
 ```
 
-Uninstalling does not delete what the servers stored. The receipts ledger is at `~/.local/share/receipts/ledger.db`, the ferry schedule cache at `~/.cache/make-the-ferry`, the too-loud dose log at `~/.too-loud`, the use-by list at `~/.local/share/use-by`, the right-of-access requests at `~/.local/share/right-of-access`, and the permits-nearby cache at `~/.cache/permits-nearby`. `noise-log` and `noise-baseline` store nothing. npm keeps the built servers in its own cache under `~/.npm/_npx`.
+Uninstalling does not delete what the servers stored. The receipts ledger is at `~/.local/share/receipts/ledger.db`, the ferry schedule cache at `~/.cache/make-the-ferry`, the too-loud dose log at `~/.too-loud`, the use-by list at `~/.local/share/use-by`, the right-of-access requests at `~/.local/share/right-of-access`, and the permits-nearby cache at `~/.cache/permits-nearby`. `noise-log`, `noise-baseline` and `before-consent` store nothing; `before-consent` holds its reports in memory until the server exits. The Chromium you installed for it is Playwright's, under `~/Library/Caches/ms-playwright` on macOS or `~/.cache/ms-playwright` on Linux. npm keeps the built servers in its own cache under `~/.npm/_npx`.
 
 ## Related
 
@@ -366,4 +401,4 @@ Uninstalling does not delete what the servers stored. The receipts ledger is at 
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). The servers are MIT as well, each in its own repository.
+MIT. See [LICENSE](LICENSE). The servers are MIT as well, each in its own repository. One exception inside a server: the tracker list that `before-consent` bundles is CC BY-NC-SA 4.0.

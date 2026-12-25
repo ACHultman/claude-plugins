@@ -26,7 +26,7 @@ node scripts/smoke.mjs            # start each server from its pin and list its 
 node scripts/smoke.mjs blame      # or just one
 ```
 
-There is no `package.json` and nothing to install. The scripts need `git`, Node 22.18 or newer (that is what the servers need; the scripts themselves ask for less), and for `validate.mjs` the `claude` CLI on your PATH (it does not need a login). `smoke.mjs` keeps the servers' data and cache directories in a temporary directory, so it does not touch your own. A cold run compiles ten servers; allow a few minutes.
+There is no `package.json` and nothing to install. The scripts need `git`, Node 22.18 or newer (that is what the servers need; the scripts themselves ask for less), and for `validate.mjs` the `claude` CLI on your PATH (it does not need a login). `smoke.mjs` keeps the servers' data and cache directories in a temporary directory, so it does not touch your own. A cold run compiles eleven servers; allow a few minutes.
 
 CI runs all three on every push and once a week, the smoke test on npm 10, 11 and 12.
 

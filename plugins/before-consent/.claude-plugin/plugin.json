@@ -1,0 +1,12 @@
+{
+  "name": "before-consent",
+  "description": "Records what a web page sends, stores and loads before you touch its consent banner, and what changes after you reject. Needs Playwright's Chromium, which it does not download. Most large sites block it, and its consent-platform adapters are proven only on fixtures.",
+  "author": {
+    "name": "Adam Hultman",
+    "url": "https://github.com/ACHultman"
+  },
+  "homepage": "https://github.com/ACHultman/before-consent#readme",
+  "repository": "https://github.com/ACHultman/claude-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "privacy", "consent", "cookies", "trackers"]
+}

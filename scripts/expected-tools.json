@@ -8,5 +8,6 @@
   "right-of-access": ["which_law", "draft_request", "compute_deadline", "list_requests", "draft_follow_up", "save_request", "update_request"],
   "permits-nearby": ["nearby_records", "get_record", "pending_hearings", "changes_since", "find_address", "how_to_comment"],
   "noise-log": ["summarize_log", "list_incidents", "complaint_facts", "get_rules"],
-  "noise-baseline": ["describe_data", "count_requests", "area_profile", "findings"]
+  "noise-baseline": ["describe_data", "count_requests", "area_profile", "findings"],
+  "before-consent": ["audit_page", "get_report", "compare_phases", "explain_tracker", "list_reports"]
 }

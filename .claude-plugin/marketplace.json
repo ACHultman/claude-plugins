@@ -75,6 +75,13 @@
       "description": "Counts of Vancouver 3-1-1 noise requests by area, year and time of day, with the caveats attached to every answer. Complaints, not sound measurements. Read-only, no network.",
       "category": "data",
       "tags": ["mcp", "vancouver", "open-data"]
+    },
+    {
+      "name": "before-consent",
+      "source": "./plugins/before-consent",
+      "description": "Records what a web page sends, stores and loads before you touch its consent banner, and what changes after you reject. Needs Playwright's Chromium, which it does not download. Most large sites block it, and its consent-platform adapters are proven only on fixtures.",
+      "category": "privacy",
+      "tags": ["mcp", "privacy", "consent"]
     }
   ]
 }
